@@ -9,6 +9,7 @@ public class Main {
             ArrayList<Trade> trades = readTrades(args[0]);
             if (trades.isEmpty()) {
                 IO.println("There are no trades in this file.");
+                return;
             }
             Metrics m = new Metrics(trades);
             Report r = new Report(m);
@@ -16,12 +17,10 @@ public class Main {
         } else {
             IO.println("No arguments in method call");
         }
-
     }
 
     public static ArrayList<Trade> readTrades(String path) {
         ArrayList<Trade> tradeList = new ArrayList<Trade>();
-
         try {
             BufferedReader br = new BufferedReader(new FileReader(path));
             String line = br.readLine(); // Skipping the headline.
@@ -58,9 +57,7 @@ public class Main {
         } catch (IOException s) {
             IO.println("IOException error");
         }
-
         return tradeList;
-
     }
 
 }

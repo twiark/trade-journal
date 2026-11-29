@@ -1,7 +1,8 @@
 import java.util.ArrayList;
 import java.time.*;
 
-public class Metrics {
+public class Metrics { // This class takes in a trade object and calculates the metrics based on the
+                       // trades you took, which we will later write in a report using Report.java
 
     private ArrayList<Trade> trades;
 
@@ -9,16 +10,15 @@ public class Metrics {
         this.trades = trades;
     }
 
-    public double getTotalPnl() {
+    public double getTotalPnl() { // The profit or loss after your trades
         double pnl = 0.0;
         for (int i = 0; i < trades.size(); i++) {
             pnl += trades.get(i).getPnl();
         }
-
         return pnl;
     }
 
-    public double getWinRate() {
+    public double getWinRate() { // % Of trades you win
         double wins = 0;
         int losses = 0;
         for (int i = 0; i < trades.size(); i++) {
@@ -28,6 +28,7 @@ public class Metrics {
                 losses++;
             }
         }
+
         double tot = wins + losses;
 
         if (tot != 0) {
@@ -39,7 +40,7 @@ public class Metrics {
 
     }
 
-    public double getAvgGain() {
+    public double getAvgGain() { // Average gain value
         int wins = 0;
         double positivePnl = 0;
         for (int i = 0; i < trades.size(); i++) {
@@ -59,7 +60,7 @@ public class Metrics {
 
     }
 
-    public double getAvgLoss() {
+    public double getAvgLoss() { // Average loss value
         int losses = 0;
         double negativePnl = 0;
 
@@ -80,33 +81,28 @@ public class Metrics {
 
     }
 
-    public double getExpectancy() {
+    public double getExpectancy() { // How much you can expect to make on a trade given your past data
         double expec = this.getWinRate() * this.getAvgGain() + (1 - this.getWinRate()) * this.getAvgLoss();
-
         return expec;
     }
 
     public double getMaxDrawdown() { // Drawdown is the largest amount your PNL has decreased after a peak
-
         double peak = 0;
         double accumulated = 0;
         double maxDrawdown = 0;
         for (int i = 0; i < trades.size(); i++) {
             accumulated += trades.get(i).getPnl();
-
             if (accumulated > peak) {
                 peak = accumulated;
             }
-
             if (maxDrawdown > accumulated - peak) {
                 maxDrawdown = accumulated - peak;
             }
         }
         return maxDrawdown;
-
     }
 
-    public String getTimeWinRate() {
+    public String getTimeWinRate() { // Returns the time period you had better results in your trades
         int earlyWins = 0; // Wins before 11 AM
         int middleWins = 0; // Wins between 11 AM and 2 PM
         int lateWins = 0; // Wins after 2 PM
@@ -124,7 +120,6 @@ public class Metrics {
         for (int i = 0; i < trades.size(); i++) {
             if (trades.get(i).getPnl() > 0) {
                 LocalTime t = trades.get(i).getTime();
-
                 if (t.isBefore(eleven)) {
                     earlyWins++;
                 } else if (t.equals(eleven) || (t.isAfter(eleven) && t.isBefore(two))) {
