@@ -1,3 +1,4 @@
 *.class
 reports/
 .DS_Store
+TRADES_REPORT.txt
